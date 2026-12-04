@@ -246,6 +246,19 @@
   }
   .work-card:hover { border-color: var(--paper); }
   .work-card:hover::before { opacity: 0.08; }
+
+  /* cards with a film still behind them */
+  .card-still {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    opacity: 0.7; transform: scale(1.02);
+    transition: opacity 0.6s ease, transform 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+  .work-card.has-still::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.45) 50%, rgba(10,10,10,0.6) 100%);
+  }
+  .work-card.has-still .meta { color: rgba(242,240,235,0.75); }
+  .work-card.has-still:hover .card-still { opacity: 0.9; transform: scale(1.06); }
   .work-card .meta { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 28px; color: rgba(242,240,235,0.55); }
   .work-card .content { position: relative; z-index: 2; }
   .card-title {
@@ -393,7 +406,11 @@
           <div class="meta"><span class="label">A24</span><span class="label">Unit Publicist · EPK Producer</span></div>
           <div class="content"><h3 class="card-title">Dennis</h3><p class="note">On-set publicity and electronic press kit.</p></div>
         </article>
-        <article class="work-card reveal">
+        <article class="work-card has-still reveal">
+          <img class="card-still" alt="" loading="lazy" decoding="async"
+            src="assets/hero/fiction-800.webp"
+            srcset="assets/hero/fiction-800.webp 800w, assets/hero/fiction-1280.webp 1280w"
+            sizes="(max-width: 768px) 100vw, 50vw" width="1280" height="689" style="object-position: 70% 50%" />
           <div class="meta"><span class="label">Cannes 2025</span><span class="label">Delegate Producer</span></div>
           <div class="content"><h3 class="card-title">The Spectacle</h3><p class="note">Official Selection — Shorts.</p></div>
         </article>
@@ -401,7 +418,11 @@
           <div class="meta"><span class="label">Feature</span><span class="label">EPK Producer</span></div>
           <div class="content"><h3 class="card-title">The Brutalist</h3><p class="note">Behind-the-scenes and press materials.</p></div>
         </article>
-        <article class="work-card tall reveal">
+        <article class="work-card tall has-still reveal">
+          <img class="card-still" alt="" loading="lazy" decoding="async"
+            src="assets/hero/publicity-800.webp"
+            srcset="assets/hero/publicity-800.webp 800w, assets/hero/publicity-1280.webp 1280w"
+            sizes="(max-width: 768px) 100vw, 50vw" width="1280" height="853" style="object-position: 55% 30%" />
           <div class="meta"><span class="label">A24</span><span class="label">Unit Publicist</span></div>
           <div class="content"><h3 class="card-title">Death of a Unicorn</h3><p class="note">On-set publicity.</p></div>
         </article>
