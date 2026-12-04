@@ -51,7 +51,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet" />
 
 <style>
   :root {
@@ -297,15 +297,55 @@
   .lede { margin: 0 0 1em; font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.38; letter-spacing: -0.01em; color: var(--paper); }
 
   .contact {
-    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding-top: clamp(60px, 10vh, 120px); padding-bottom: clamp(60px, 10vh, 120px);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding-top: clamp(60px, 10vh, 120px); padding-bottom: clamp(60px, 10vh, 120px); overflow: hidden;
   }
+  .contact-inner {
+    width: 100%; max-width: 1180px; display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: clamp(40px, 6vw, 110px);
+  }
+  .contact-copy { display: flex; flex-direction: column; align-items: flex-start; }
   .contact h2 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(48px, 7vw, 104px); line-height: 0.96; }
-  .contact .lines { margin: 40px 0 0; display: flex; flex-direction: column; align-items: center; gap: 12px; font-style: normal; }
+  .contact .lines { margin: 40px 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-style: normal; }
   .contact .lines a { font-size: 16px; letter-spacing: 0.04em; }
   .contact .lines a.phone { color: var(--paper-78); }
   .contact .avail { margin: 40px 0 0; font-size: 13px; color: var(--paper-60); }
   .contact .logo { margin-top: 56px; height: 30px; width: auto; opacity: 0.95; }
+
+  /* floating polaroid CTA */
+  .polaroid-wrap { width: clamp(240px, 26vw, 340px); margin-right: clamp(0px, 2vw, 30px); }
+  .polaroid-float { animation: polaFloat 7s ease-in-out infinite; transform-origin: 50% 0; }
+  @keyframes polaFloat {
+    0%, 100% { transform: translateY(0) rotate(5deg); }
+    50%      { transform: translateY(-16px) rotate(2.5deg); }
+  }
+  .polaroid {
+    position: relative; display: block; text-decoration: none; color: #1b1b1b;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.55), 0 8px 18px rgba(0,0,0,0.35);
+    transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s ease;
+  }
+  .polaroid img { display: block; width: 100%; height: auto; }
+  .polaroid:hover, .polaroid:focus-visible {
+    transform: rotate(-5deg) scale(1.05);
+    box-shadow: 0 44px 80px rgba(0,0,0,0.6), 0 12px 24px rgba(0,0,0,0.35);
+  }
+  .tape {
+    position: absolute; top: -14px; left: 50%; width: 38%; height: 30px; z-index: 2;
+    transform: translateX(-50%) rotate(-4deg);
+    background: rgba(236,226,196,0.62);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+    mask-image: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+  }
+  .scribble {
+    position: absolute; left: 0; right: 0; bottom: 5.5%; text-align: center;
+    font-family: "Permanent Marker", "Marker Felt", "Comic Sans MS", cursive;
+    font-size: clamp(22px, 2.5vw, 32px); line-height: 1; transform: rotate(-3deg);
+    color: #1b1b1b; letter-spacing: 0.01em;
+  }
+  .scribble .arrow { display: inline-block; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+  .polaroid:hover .scribble .arrow, .polaroid:focus-visible .scribble .arrow { transform: translate(4px, -4px); }
+  .polaroid:focus-visible { outline-offset: 8px; }
 
   .footer {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -324,6 +364,11 @@
     .filmo-row .n { text-align: left; }
     .filmo-row .n:empty { display: none; }
   }
+  @media (max-width: 900px) {
+    .contact-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 56px; }
+    .contact-copy, .contact .lines { align-items: center; }
+    .polaroid-wrap { order: -1; width: 240px; margin: 0; }
+  }
   @media (max-width: 420px) {
     .nav { padding-top: 18px; padding-bottom: 18px; }
     .nav-logo img { height: 18px; }
@@ -335,7 +380,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .load-reveal, .js .reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-    .vmarquee-track { animation: none !important; }
+    .vmarquee-track, .polaroid-float { animation: none !important; }
+    .polaroid-float { transform: rotate(4deg); }
     .hero-img, .hero-img.is-active, .role { transition: none !important; transform: none !important; }
   }
 </style>
@@ -495,20 +541,37 @@
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
-      <h2 class="reveal" id="contact-title">Let's work<br />together.</h2>
-      <address class="lines reveal">
-        <a href="mailto:ab@anabanana.hu" class="navlink">ab@anabanana.hu</a>
-        <a href="tel:+36303507616" class="navlink phone">+36 30 350 7616</a>
-      </address>
-      <!-- Add real profile URLs, then uncomment:
-      <div class="reveal" style="margin-top:22px;display:flex;gap:16px;align-items:center">
-        <a href="LINKEDIN_URL" class="navlink label" style="font-size:12px" target="_blank" rel="noopener">LinkedIn</a>
-        <span aria-hidden="true" style="opacity:.4">·</span>
-        <a href="IMDB_URL" class="navlink label" style="font-size:12px" target="_blank" rel="noopener">IMDb Pro</a>
+      <div class="contact-inner">
+        <div class="contact-copy">
+          <h2 class="reveal" id="contact-title">Let's work<br />together.</h2>
+          <address class="lines reveal">
+            <a href="mailto:ab@anabanana.hu" class="navlink">ab@anabanana.hu</a>
+            <a href="tel:+36303507616" class="navlink phone">+36 30 350 7616</a>
+          </address>
+          <!-- Add real profile URLs, then uncomment:
+          <div class="reveal" style="margin-top:22px;display:flex;gap:16px;align-items:center">
+            <a href="LINKEDIN_URL" class="navlink label" style="font-size:12px" target="_blank" rel="noopener">LinkedIn</a>
+            <span aria-hidden="true" style="opacity:.4">·</span>
+            <a href="IMDB_URL" class="navlink label" style="font-size:12px" target="_blank" rel="noopener">IMDb Pro</a>
+          </div>
+          -->
+          <p class="avail reveal">Budapest — Available for international projects</p>
+          <img src="assets/anabanana-color.png" alt="" class="logo reveal" width="582" height="98" loading="lazy" />
+        </div>
+
+        <div class="polaroid-wrap reveal">
+          <div class="polaroid-float">
+            <a class="polaroid" href="mailto:ab@anabanana.hu?subject=Hi%20Anna" aria-label="Email Anna Bartók — hit me up">
+              <span class="tape" aria-hidden="true"></span>
+              <img src="assets/anna-polaroid-480.webp"
+                srcset="assets/anna-polaroid-480.webp 480w, assets/anna-polaroid-800.webp 800w"
+                sizes="(max-width: 900px) 240px, 340px"
+                width="800" height="974" alt="Polaroid of Anna Bartók pulling a face" loading="lazy" decoding="async" />
+              <span class="scribble" aria-hidden="true">Hit me up! <span class="arrow">↗</span></span>
+            </a>
+          </div>
+        </div>
       </div>
-      -->
-      <p class="avail reveal">Budapest — Available for international projects</p>
-      <img src="assets/anabanana-color.png" alt="" class="logo reveal" width="582" height="98" loading="lazy" />
     </section>
   </main>
 
