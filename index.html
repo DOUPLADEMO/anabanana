@@ -188,18 +188,6 @@
       linear-gradient(to right, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.25) 55%, rgba(10,10,10,0.1) 100%);
   }
 
-  .hero-strip {
-    position: absolute; top: 0; bottom: 0; right: var(--gutter); width: 200px; z-index: 1;
-    overflow: hidden; display: flex; align-items: center;
-    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-  }
-  .vmarquee-track {
-    display: flex; flex-direction: column; gap: 22px; text-align: right; width: 100%;
-    animation: vscroll 22s linear infinite;
-  }
-  .vmarquee-track span { font-size: 11px; letter-spacing: 0.1em; color: rgba(242,240,235,0.55); text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
-  @keyframes vscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 
   .hero-copy { max-width: 62%; position: relative; z-index: 2; }
   .hero h1 {
@@ -361,7 +349,6 @@
 
   /* ---- Responsive ---- */
   @media (max-width: 768px) {
-    .hero-strip { display: none; }
     .hero-copy { max-width: 100%; }
     .work-grid, .services-grid, .two-cols, .about-grid { grid-template-columns: 1fr; }
     .work-card, .work-card.tall { min-height: 320px; padding: 28px; }
@@ -385,7 +372,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .load-reveal, .js .reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-    .vmarquee-track, .polaroid-float { animation: none !important; }
+    .polaroid-float { animation: none !important; }
     .polaroid-float { transform: rotate(4deg); }
     .hero-img, .hero-img.is-active, .role { transition: none !important; transform: none !important; }
   }
@@ -421,13 +408,6 @@
         srcset="assets/hero/commercial-800.webp 800w, assets/hero/commercial-1024.webp 1024w"
         sizes="100vw" width="1024" height="576" />
       <div class="hero-shade"></div>
-    </div>
-
-    <div class="hero-strip" aria-hidden="true">
-      <div class="vmarquee-track">
-        <span>Cannes</span><span>Berlinale</span><span>SXSW</span><span>MUBI</span><span>HBO Europe</span><span>Universal</span><span>Warner Bros. Hungary</span>
-        <span>Cannes</span><span>Berlinale</span><span>SXSW</span><span>MUBI</span><span>HBO Europe</span><span>Universal</span><span>Warner Bros. Hungary</span>
-      </div>
     </div>
 
     <div class="hero-copy">
