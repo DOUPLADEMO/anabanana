@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Anna Bartók — Film Marketing Producer &amp; Unit Publicist | ANABANANA</title>
-<meta name="description" content="Budapest-based producer and unit publicist. EPK, unit publicity and social content for A24, Netflix, Disney+, Paramount and Sony titles, including The Brutalist and Cannes 2025 Official Selection The Spectacle." />
+<meta name="description" content="Anabanana is a Budapest-based boutique production company founded by producer Anna Bartók, focused on auteur-driven fiction. Its short The Spectacle premiered in competition at Cannes 2025. Also unit publicity and EPK for A24, Netflix and more." />
 <link rel="canonical" href="https://anabanana.douplademo.com/" />
 <meta name="theme-color" content="#0A0A0A" />
 <meta name="author" content="Anna Bartók" />
@@ -37,7 +37,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Anna Bartók",
-  "jobTitle": "Film Marketing Producer & Unit Publicist",
+  "jobTitle": "Producer",
+  "worksFor": { "@type": "Organization", "name": "Anabanana", "foundingDate": "2022", "address": { "@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU" } },
   "url": "https://anabanana.douplademo.com/",
   "email": "mailto:ab@anabanana.hu",
   "telephone": "+36303507616",
@@ -290,6 +291,10 @@
   .about-grid { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: clamp(40px, 6vw, 96px); }
   .about h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; }
   .about .role-label { margin: 10px 0 18px; font-size: 12px; }
+  .about em { font-style: italic; color: var(--paper); }
+  .about .body-copy + .body-copy { margin-top: 1em; }
+  .studio { max-width: 820px; padding-bottom: clamp(40px, 6vh, 64px); margin-bottom: clamp(40px, 6vh, 64px); border-bottom: 1px solid rgba(242,240,235,0.14); }
+  .lede { margin: 0 0 1em; font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.38; letter-spacing: -0.01em; color: var(--paper); }
 
   .contact {
     min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -463,18 +468,27 @@
       <div class="about-grid">
         <div class="reveal">
           <p class="label eyebrow">About</p>
-          <h2 class="h-section" id="about-title">Profile</h2>
+          <h2 class="h-section" id="about-title">Anabanana</h2>
         </div>
-        <div class="two-cols">
-          <div class="reveal">
-            <h3>Anna Bartók</h3>
-            <p class="label muted role-label">Producer &amp; Publicist</p>
-            <p class="body-copy">I produce stories on screen and behind the scenes — from creative campaigns to on-set content. I love turning ideas into something you can watch, click, or share.</p>
+        <div>
+          <div class="studio reveal">
+            <p class="label muted role-label" style="margin-top:0">Boutique production company · Est. 2022</p>
+            <p class="lede">Founded in 2022, Anabanana is a Budapest-based boutique production company dedicated to bold, auteur-driven storytelling. Its experience spans film publicity and marketing for Hungarian productions and international studios such as A24, as well as social content for clients including Netflix and HBO.</p>
+            <p class="body-copy">Today, the company develops and produces fiction films, from shorts to features. Its short film <em>The Spectacle</em> premiered in competition at Cannes in 2025. Anabanana champions visually distinctive, emotionally resonant stories and supports female filmmakers and underrepresented perspectives in Hungarian and European cinema.</p>
           </div>
-          <div class="reveal">
-            <h3>Background</h3>
-            <p class="label muted role-label">2005–2017</p>
-            <p class="body-copy">13 years as Head of Marketing &amp; Publicity at Forum Hungary, one of Hungary's largest sub-distributors — 300+ release campaigns for Disney (Marvel, Pixar), Fox, MGM and Lionsgate.</p>
+
+          <div class="two-cols profile">
+            <div class="reveal">
+              <h3>Anna Bartók</h3>
+              <p class="label muted role-label">Founder &amp; Producer</p>
+              <p class="body-copy">Anna Bartók is a Budapest-based producer and the founder of Anabanana, a boutique production company focused on auteur-driven fiction films. Her debut short as lead producer, <em>The Spectacle</em>, premiered in competition at the 2025 Cannes Film Festival and was a candidate for the European Film Awards. It has since screened at more than 100 festivals worldwide and won 18 awards.</p>
+              <p class="body-copy">A Biennale College Cinema alumna, she took part in the Baltic Pitching Forum (2025) and the Cannes Short Film Corner&rsquo;s New Producers Room (2026). Her background spans 20 years of film marketing and publicity, from heading a distributor&rsquo;s marketing department to working as a unit publicist on international productions.</p>
+            </div>
+            <div class="reveal">
+              <h3>Background</h3>
+              <p class="label muted role-label">2005–2017</p>
+              <p class="body-copy">13 years as Head of Marketing &amp; Publicity at Forum Hungary, one of Hungary's largest sub-distributors — 300+ release campaigns for Disney (Marvel, Pixar), Fox, MGM and Lionsgate.</p>
+            </div>
           </div>
         </div>
       </div>
