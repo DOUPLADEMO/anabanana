@@ -161,9 +161,34 @@
   .hero {
     min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; position: relative;
     padding: 0 var(--gutter) clamp(60px, 9vh, 110px);
+    overflow: hidden; isolation: isolate;
   }
+
+  /* hero stills: slow crossfade + gentle push-in, synced with the rotating word */
+  .hero-media { position: absolute; inset: 0; z-index: 0; background: var(--black); }
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transform: scale(1.02);
+    transition: opacity 2.4s cubic-bezier(0.45, 0, 0.25, 1), transform 0s linear 2.4s;
+    will-change: opacity, transform;
+  }
+  .hero-img.is-active {
+    opacity: 1; transform: scale(1.1);
+    transition: opacity 2.4s cubic-bezier(0.45, 0, 0.25, 1), transform 11s linear;
+  }
+  .hero-img--fiction { object-position: 68% 50%; }
+  .hero-img--publicity { object-position: 50% 28%; }
+  .hero-img--commercial { object-position: 62% 40%; }
+  /* legibility: darker bottom-left where the type sits, light veil on top for the nav */
+  .hero-shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.7) 28%, rgba(10,10,10,0.2) 62%, rgba(10,10,10,0.55) 100%),
+      linear-gradient(to right, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.25) 55%, rgba(10,10,10,0.1) 100%);
+  }
+
   .hero-strip {
-    position: absolute; top: 0; bottom: 0; right: var(--gutter); width: 200px;
+    position: absolute; top: 0; bottom: 0; right: var(--gutter); width: 200px; z-index: 1;
     overflow: hidden; display: flex; align-items: center;
     -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
     mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
@@ -172,7 +197,7 @@
     display: flex; flex-direction: column; gap: 22px; text-align: right; width: 100%;
     animation: vscroll 22s linear infinite;
   }
-  .vmarquee-track span { font-size: 11px; letter-spacing: 0.1em; color: rgba(242,240,235,0.4); text-transform: uppercase; }
+  .vmarquee-track span { font-size: 11px; letter-spacing: 0.1em; color: rgba(242,240,235,0.55); text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
   @keyframes vscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 
   .hero-copy { max-width: 62%; position: relative; z-index: 2; }
@@ -182,13 +207,14 @@
   }
   .hero h1 .line { display: block; }
   .hero h1 .role-wrap { overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-  .hero h1 .by { color: rgba(242,240,235,0.42); }
-  @keyframes roleIn {
-    from { opacity: 0; transform: translateY(0.6em); }
-    to   { opacity: 1; transform: translateY(0); }
+  .hero h1 .by { color: rgba(242,240,235,0.55); }
+  .hero h1, .hero-sub { text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
+  /* soft dissolve instead of a bounce */
+  .role {
+    display: inline-block;
+    transition: opacity 1.1s cubic-bezier(0.45, 0, 0.25, 1), filter 1.1s cubic-bezier(0.45, 0, 0.25, 1), letter-spacing 1.1s cubic-bezier(0.45, 0, 0.25, 1);
   }
-  .role { display: inline-block; }
-  .role.rotate { animation: roleIn 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+  .role.is-out { opacity: 0; filter: blur(10px); letter-spacing: 0.01em; }
   .hero-sub { margin: 26px 0 0; font-size: 14px; letter-spacing: 0.04em; animation-delay: 0.5s; }
   .hero-cta { margin-top: 44px; animation-delay: 0.65s; }
 
@@ -291,7 +317,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .load-reveal, .js .reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-    .vmarquee-track, .role.rotate { animation: none !important; }
+    .vmarquee-track { animation: none !important; }
+    .hero-img, .hero-img.is-active, .role { transition: none !important; transform: none !important; }
   }
 </style>
 </head>
@@ -311,6 +338,22 @@
   </nav>
 
   <header id="top" class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-img hero-img--fiction is-active" alt="" fetchpriority="high" decoding="async"
+        src="assets/hero/fiction-1280.webp"
+        srcset="assets/hero/fiction-800.webp 800w, assets/hero/fiction-1280.webp 1280w, assets/hero/fiction-1920.webp 1920w"
+        sizes="100vw" width="1920" height="1033" />
+      <img class="hero-img hero-img--publicity" alt="" decoding="async"
+        src="assets/hero/publicity-1280.webp"
+        srcset="assets/hero/publicity-800.webp 800w, assets/hero/publicity-1280.webp 1280w, assets/hero/publicity-1920.webp 1920w"
+        sizes="100vw" width="1920" height="1280" />
+      <img class="hero-img hero-img--commercial" alt="" decoding="async"
+        src="assets/hero/commercial-1024.webp"
+        srcset="assets/hero/commercial-800.webp 800w, assets/hero/commercial-1024.webp 1024w"
+        sizes="100vw" width="1024" height="576" />
+      <div class="hero-shade"></div>
+    </div>
+
     <div class="hero-strip" aria-hidden="true">
       <div class="vmarquee-track">
         <span>Cannes</span><span>Berlinale</span><span>SXSW</span><span>MUBI</span><span>HBO Europe</span><span>Universal</span><span>Warner Bros. Hungary</span>
@@ -483,18 +526,22 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
-      // hero role rotation
+      // hero: rotating word + matching still, slow crossfade
       var roles = ["Fiction", "Unit Publicity", "Commercial"];
       var roleEl = document.getElementById("role");
-      if (!reduce && roleEl) {
-        var i = 0;
+      var imgs = document.querySelectorAll(".hero-img");
+      if (!reduce && roleEl && imgs.length === roles.length) {
+        var i = 0, HOLD = 7000, OUT = 1100;
         setInterval(function () {
+          if (document.hidden) return;
           i = (i + 1) % roles.length;
-          roleEl.textContent = roles[i];
-          roleEl.classList.remove("rotate");
-          void roleEl.offsetWidth; // restart animation
-          roleEl.classList.add("rotate");
-        }, 2600);
+          imgs.forEach(function (im, k) { im.classList.toggle("is-active", k === i); });
+          roleEl.classList.add("is-out");
+          setTimeout(function () {
+            roleEl.textContent = roles[i];
+            roleEl.classList.remove("is-out");
+          }, OUT);
+        }, HOLD);
       }
 
       // scroll reveal
