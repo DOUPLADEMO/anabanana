@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anabanana.douplademo.com/sitemap.xml
+Sitemap: https://anabanana.hu/sitemap.xml
