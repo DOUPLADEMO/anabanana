@@ -1,29 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anna Bartók — Film Marketing Producer</title>
+<title>Anna Bartók — Film Marketing Producer &amp; Unit Publicist | ANABANANA</title>
+<meta name="description" content="Budapest-based producer and unit publicist. EPK, unit publicity and social content for A24, Netflix, Disney+, Paramount and Sony titles, including The Brutalist and Cannes 2025 Official Selection The Spectacle." />
+<link rel="canonical" href="https://anabanana.douplademo.com/" />
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="author" content="Anna Bartók" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ANABANANA" />
+<meta property="og:url" content="https://anabanana.douplademo.com/" />
+<meta property="og:title" content="Anna Bartók — Film Marketing Producer &amp; Unit Publicist" />
+<meta property="og:description" content="EPK producer and unit publicist on The Brutalist, A24's Dennis, Netflix, Disney+ and Paramount's Halo. 300+ release campaigns. Cannes 2025 Official Selection." />
+<meta property="og:image" content="https://anabanana.douplademo.com/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ANABANANA — Anna Bartók, Film Marketing Producer, Budapest" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Anna Bartók — Film Marketing Producer &amp; Unit Publicist" />
+<meta name="twitter:description" content="EPK producer and unit publicist on The Brutalist, A24's Dennis, Netflix, Disney+ and Paramount's Halo. 300+ release campaigns. Cannes 2025 Official Selection." />
+<meta name="twitter:image" content="https://anabanana.douplademo.com/assets/og-image.jpg" />
+
+<!-- Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Anna Bartók",
+  "jobTitle": "Film Marketing Producer & Unit Publicist",
+  "url": "https://anabanana.douplademo.com/",
+  "email": "mailto:ab@anabanana.hu",
+  "telephone": "+36303507616",
+  "address": { "@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU" },
+  "brand": { "@type": "Brand", "name": "ANABANANA" }
+}
+</script>
+
+<script>document.documentElement.className = "js";</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
 <style>
   :root {
     --black: #0A0A0A;
     --black-2: #111111;
     --paper: #F2F0EB;
+    --paper-78: rgba(242,240,235,0.78);
+    --paper-70: rgba(242,240,235,0.7);
+    --paper-60: rgba(242,240,235,0.6);
     --sepia: #C8B89A;
-    --serif: "Space Grotesk", "Helvetica Neue", sans-serif;
-    --mono: "DM Mono", ui-monospace, monospace;
+    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --gutter: clamp(20px, 5vw, 64px);
   }
 
   * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
     margin: 0;
     background: var(--black);
@@ -33,65 +77,78 @@
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
-
+  img { max-width: 100%; }
   ::selection { background: var(--sepia); color: var(--black); }
+
+  /* ---- Accessibility ---- */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 10000;
+    background: var(--paper); color: var(--black); padding: 10px 16px;
+    font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--sepia); outline-offset: 4px; }
 
   /* ---- Grain overlay: felt, not seen ---- */
   .grain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.04;
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /* ---- Typographic primitives ---- */
   .label {
-    font-family: var(--mono);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 11px;
+    font-family: var(--mono); font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.15em; font-size: 11px;
   }
-  .serif { font-family: var(--serif); }
+  .display { font-family: var(--display); }
+  .muted { color: var(--paper-60); }
+  .eyebrow { color: var(--paper-60); margin: 0 0 14px; }
+  .h-section {
+    margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em;
+    font-size: clamp(40px, 5vw, 82px); line-height: 0.96;
+  }
+  .body-copy { margin: 0; font-size: 15px; line-height: 1.7; color: var(--paper-78); }
+  .rule-label { margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(242,240,235,0.2); }
 
-  /* ---- Nav underline sweep ---- */
-  .navlink {
-    position: relative;
-    color: var(--paper);
-    text-decoration: none;
+  /* ---- Nav ---- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px var(--gutter);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s ease, background-color 0.4s ease;
   }
+  .nav.scrolled {
+    border-bottom-color: rgba(242,240,235,0.6);
+    background: rgba(10,10,10,0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
+  .nav-logo img { height: 22px; width: auto; display: block; }
+  .nav-links { display: flex; gap: clamp(16px, 4vw, 44px); }
+  .nav-links a { font-size: 12px; }
+
+  .navlink { position: relative; color: var(--paper); text-decoration: none; }
   .navlink::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: -4px;
-    width: 100%; height: 1px;
-    background: var(--paper);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
+    content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
   }
-  .navlink:hover::after { transform: scaleX(1); }
+  .navlink:hover::after, .navlink:focus-visible::after { transform: scaleX(1); }
 
   /* ---- CTA / bordered buttons ---- */
   .btn-line {
-    font-family: var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 14px;
-    color: var(--paper);
-    background: transparent;
-    border: 1px solid var(--paper);
-    padding: 16px 28px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px;
+    color: var(--paper); background: transparent; border: 1px solid var(--paper);
+    padding: 16px 28px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 12px;
     transition: background 0.3s ease, color 0.3s ease;
   }
-  .btn-line:hover { background: var(--paper); color: var(--black); }
+  .btn-line:hover, .btn-line:focus-visible { background: var(--paper); color: var(--black); }
 
   /* ---- Load reveal ---- */
   @keyframes fadeUp {
@@ -100,408 +157,359 @@
   }
   .load-reveal { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
 
-  /* ---- Hero role carousel ---- */
+  /* ---- Hero ---- */
+  .hero {
+    min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; position: relative;
+    padding: 0 var(--gutter) clamp(60px, 9vh, 110px);
+  }
+  .hero-strip {
+    position: absolute; top: 0; bottom: 0; right: var(--gutter); width: 200px;
+    overflow: hidden; display: flex; align-items: center;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  }
+  .vmarquee-track {
+    display: flex; flex-direction: column; gap: 22px; text-align: right; width: 100%;
+    animation: vscroll 22s linear infinite;
+  }
+  .vmarquee-track span { font-size: 11px; letter-spacing: 0.1em; color: rgba(242,240,235,0.4); text-transform: uppercase; }
+  @keyframes vscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+  .hero-copy { max-width: 62%; position: relative; z-index: 2; }
+  .hero h1 {
+    margin: 0; font-family: var(--display); font-weight: 700; line-height: 0.94; letter-spacing: -0.02em;
+    font-size: clamp(48px, 7.4vw, 100px); animation-delay: 0.3s;
+  }
+  .hero h1 .line { display: block; }
+  .hero h1 .role-wrap { overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .hero h1 .by { color: rgba(242,240,235,0.42); }
   @keyframes roleIn {
     from { opacity: 0; transform: translateY(0.6em); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  .role-rotate { animation: roleIn 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+  .role { display: inline-block; }
+  .role.rotate { animation: roleIn 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+  .hero-sub { margin: 26px 0 0; font-size: 14px; letter-spacing: 0.04em; animation-delay: 0.5s; }
+  .hero-cta { margin-top: 44px; animation-delay: 0.65s; }
 
-  /* ---- Scroll reveal ---- */
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  /* ---- Scroll reveal (only when JS runs, so content is never stuck hidden) ---- */
+  .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .js .reveal.in { opacity: 1; transform: translateY(0); }
 
-  /* ---- Vertical marquee (hero) ---- */
-  .vmarquee-track { animation: vscroll 22s linear infinite; }
-  @keyframes vscroll {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-50%); }
-  }
+  /* ---- Sections ---- */
+  section { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .clients { padding-top: clamp(60px, 10vh, 120px); padding-bottom: clamp(60px, 10vh, 120px); border-top: 1px solid rgba(242,240,235,0.12); }
+  .clients-row { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: clamp(18px, 3vw, 40px); }
+  .clients-row li { font-family: var(--display); font-size: clamp(15px, 1.5vw, 20px); font-weight: 500; letter-spacing: -0.01em; color: var(--paper-70); }
 
-  /* ---- Horizontal marquee (clients) ---- */
-  .hmarquee { overflow: hidden; }
-  .hmarquee-track { display: inline-flex; white-space: nowrap; animation: hscroll 34s linear infinite; }
-  .hmarquee:hover .hmarquee-track { animation-play-state: paused; }
-  @keyframes hscroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
+  .work { padding-top: clamp(40px, 8vh, 90px); padding-bottom: clamp(70px, 11vh, 130px); }
+  .work-head { margin-bottom: 64px; }
+  .work-head h2 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 64px); line-height: 1; }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .work-grid > :nth-child(even) { transition-delay: 0.08s; }
 
-  /* ---- Portfolio card ---- */
   .work-card {
-    position: relative;
-    border: 1px solid rgba(242,240,235,0.2);
-    background: var(--black);
-    padding: 36px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: border-color 0.3s ease;
-    overflow: hidden;
+    position: relative; border: 1px solid rgba(242,240,235,0.2); background: var(--black);
+    padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    transition: border-color 0.3s ease; overflow: hidden; min-height: 340px;
   }
+  .work-card.tall { min-height: 460px; }
   .work-card::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: var(--sepia);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
+    content: ""; position: absolute; inset: 0; background: var(--sepia); opacity: 0;
+    transition: opacity 0.3s ease; pointer-events: none;
   }
-  .work-card:hover { border-color: rgba(242,240,235,1); }
+  .work-card:hover { border-color: var(--paper); }
   .work-card:hover::before { opacity: 0.08; }
-  .work-card .card-title { transition: transform 0.25s ease; transform-origin: left bottom; }
+  .work-card .meta { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 28px; color: rgba(242,240,235,0.55); }
+  .work-card .content { position: relative; z-index: 2; }
+  .card-title {
+    margin: 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.01em;
+    font-size: clamp(30px, 3.4vw, 46px); line-height: 1;
+    transition: transform 0.25s ease; transform-origin: left bottom;
+  }
   .work-card:hover .card-title { transform: scale(1.03); }
+  .work-card .note { margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: var(--paper-70); max-width: 380px; }
+
+  .filmo { margin-top: 88px; }
+  .filmo-list { margin: 0; padding: 0; list-style: none; }
+  .filmo-row {
+    display: grid; grid-template-columns: 1.4fr 1fr 0.7fr; gap: 24px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid rgba(242,240,235,0.1);
+  }
+  .filmo-row .t { font-family: var(--display); font-size: clamp(18px, 1.9vw, 26px); font-weight: 500; letter-spacing: -0.01em; }
+  .filmo-row .r { font-size: 13px; color: var(--paper-70); }
+  .filmo-row .n { color: rgba(242,240,235,0.45); text-align: right; }
+  .filmo-more { text-align: center; margin-top: 56px; }
+  .filmo-more a { font-size: 13px; letter-spacing: 0.04em; color: var(--paper-70); }
+
+  .services { padding-top: clamp(40px, 8vh, 90px); padding-bottom: clamp(40px, 8vh, 90px); border-top: 1px solid rgba(242,240,235,0.12); }
+  .services-grid { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: clamp(40px, 6vw, 96px); }
+  .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 64px); }
+  .two-cols > :nth-child(2) { transition-delay: 0.1s; }
+
+  .about { background: var(--black-2); padding-top: clamp(60px, 11vh, 140px); padding-bottom: clamp(60px, 11vh, 140px); }
+  .about-grid { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: clamp(40px, 6vw, 96px); }
+  .about h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; }
+  .about .role-label { margin: 10px 0 18px; font-size: 12px; }
+
+  .contact {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding-top: clamp(60px, 10vh, 120px); padding-bottom: clamp(60px, 10vh, 120px);
+  }
+  .contact h2 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(48px, 7vw, 104px); line-height: 0.96; }
+  .contact .lines { margin: 40px 0 0; display: flex; flex-direction: column; align-items: center; gap: 12px; font-style: normal; }
+  .contact .lines a { font-size: 16px; letter-spacing: 0.04em; }
+  .contact .lines a.phone { color: var(--paper-78); }
+  .contact .avail { margin: 40px 0 0; font-size: 13px; color: var(--paper-60); }
+  .contact .logo { margin-top: 56px; height: 30px; width: auto; opacity: 0.95; }
+
+  .footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    padding: 24px var(--gutter); border-top: 1px solid rgba(242,240,235,0.12);
+    color: rgba(242,240,235,0.45); font-size: 11px;
+  }
+  .footer a { color: inherit; }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .hero-strip { display: none; }
+    .hero-copy { max-width: 100%; }
+    .work-grid, .services-grid, .two-cols, .about-grid { grid-template-columns: 1fr; }
+    .work-card, .work-card.tall { min-height: 320px; padding: 28px; }
+    .filmo-row { grid-template-columns: 1fr; gap: 4px; }
+    .filmo-row .n { text-align: left; }
+    .filmo-row .n:empty { display: none; }
+  }
+  @media (max-width: 420px) {
+    .nav { padding-top: 18px; padding-bottom: 18px; }
+    .nav-logo img { height: 18px; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.1em; }
+    .btn-line { padding: 14px 20px; font-size: 13px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .load-reveal, .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
-    .vmarquee-track, .hmarquee-track { animation: none !important; }
+    html { scroll-behavior: auto; }
+    .load-reveal, .js .reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+    .vmarquee-track, .role.rotate { animation: none !important; }
   }
 </style>
 </head>
 <body>
-  <div class="grain"></div>
-  <div id="root"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-  <script type="text/babel" data-presets="react">
-    const { useState, useEffect, useRef } = React;
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#top" class="nav-logo" aria-label="ANABANANA — back to top">
+      <img src="assets/anabanana-color.png" alt="ANABANANA" width="582" height="98" />
+    </a>
+    <div class="nav-links">
+      <a href="#work" class="navlink label">Work</a>
+      <a href="#about" class="navlink label">About</a>
+      <a href="#contact" class="navlink label">Contact</a>
+    </div>
+  </nav>
 
-    /* ============ data ============ */
-    const NAV = ["Work", "About", "Contact"];
+  <header id="top" class="hero">
+    <div class="hero-strip" aria-hidden="true">
+      <div class="vmarquee-track">
+        <span>Cannes</span><span>Berlinale</span><span>SXSW</span><span>MUBI</span><span>HBO Europe</span><span>Universal</span><span>Warner Bros. Hungary</span>
+        <span>Cannes</span><span>Berlinale</span><span>SXSW</span><span>MUBI</span><span>HBO Europe</span><span>Universal</span><span>Warner Bros. Hungary</span>
+      </div>
+    </div>
 
-    const HERO_ROLES = ["Fiction", "Unit Publicity", "Commercial"];
+    <div class="hero-copy">
+      <h1 class="load-reveal">
+        <span class="sr-only">Anna Bartók — fiction, unit publicity and commercial production by ANABANANA</span>
+        <span aria-hidden="true">
+          <span class="line role-wrap"><span class="role" id="role">Fiction</span></span>
+          <span class="line by">by ANABANANA</span>
+        </span>
+      </h1>
+      <p class="hero-sub load-reveal">Anna Bartók · Based in Budapest</p>
+      <a href="#work" class="btn-line hero-cta load-reveal">View Selected Work <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
 
-    const HERO_STRIP = [
-      "Cannes", "Berlinale", "SXSW", "MUBI",
-      "HBO Europe", "Universal", "Warner Bros. Hungary"
-    ];
+  <main id="main">
+    <section class="clients" aria-labelledby="clients-title">
+      <p class="label muted" id="clients-title" style="margin:0">Selected Clients &amp; Partners</p>
+      <ul class="clients-row reveal">
+        <li>HBO</li><li>A24</li><li>Netflix</li><li>NBC</li><li>Forum Hungary</li>
+      </ul>
+    </section>
 
-    const CLIENTS = ["HBO", "A24", "Netflix", "NBC", "Forum Hungary"];
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="work-head reveal">
+        <p class="label eyebrow">Selected Work</p>
+        <h2 id="work-title">Projects</h2>
+      </div>
 
-    const WORK = [
-      { partner: "A24", role: "Unit Publicist · EPK Producer", title: "Dennis",
-        note: "On-set publicity and electronic press kit.", h: 460 },
-      { partner: "Cannes 2025", role: "Delegate Producer", title: "The Spectacle",
-        note: "Official Selection — Shorts.", h: 340 },
-      { partner: "Feature", role: "EPK Producer", title: "The Brutalist",
-        note: "Behind-the-scenes and press materials.", h: 340 },
-      { partner: "A24", role: "Unit Publicist", title: "Death of a Unicorn",
-        note: "On-set publicity.", h: 460 },
-      { partner: "Netflix", role: "Social Content Producer", title: "The Last Kingdom: Seven Kings Must Die",
-        note: "Social campaign content.", h: 460 },
-      { partner: "Feature", role: "Executive Producer", title: "Budapest Heist",
-        note: "Executive production.", h: 340 },
-    ];
+      <div class="work-grid">
+        <article class="work-card tall reveal">
+          <div class="meta"><span class="label">A24</span><span class="label">Unit Publicist · EPK Producer</span></div>
+          <div class="content"><h3 class="card-title">Dennis</h3><p class="note">On-set publicity and electronic press kit.</p></div>
+        </article>
+        <article class="work-card reveal">
+          <div class="meta"><span class="label">Cannes 2025</span><span class="label">Delegate Producer</span></div>
+          <div class="content"><h3 class="card-title">The Spectacle</h3><p class="note">Official Selection — Shorts.</p></div>
+        </article>
+        <article class="work-card reveal">
+          <div class="meta"><span class="label">Feature</span><span class="label">EPK Producer</span></div>
+          <div class="content"><h3 class="card-title">The Brutalist</h3><p class="note">Behind-the-scenes and press materials.</p></div>
+        </article>
+        <article class="work-card tall reveal">
+          <div class="meta"><span class="label">A24</span><span class="label">Unit Publicist</span></div>
+          <div class="content"><h3 class="card-title">Death of a Unicorn</h3><p class="note">On-set publicity.</p></div>
+        </article>
+        <article class="work-card tall reveal">
+          <div class="meta"><span class="label">Netflix</span><span class="label">Social Content Producer</span></div>
+          <div class="content"><h3 class="card-title">The Last Kingdom: Seven Kings Must Die</h3><p class="note">Social campaign content.</p></div>
+        </article>
+        <article class="work-card reveal">
+          <div class="meta"><span class="label">Feature</span><span class="label">Executive Producer</span></div>
+          <div class="content"><h3 class="card-title">Budapest Heist</h3><p class="note">Executive production.</p></div>
+        </article>
+      </div>
 
-    const FILMOGRAPHY = [
-      ["The First Day of Summer", "Delegate Producer", "Short"],
-      ["The Spectacle", "Delegate Producer", "Cannes 2025 · Official Selection"],
-      ["Dennis", "Unit Publicist · EPK Producer", "A24"],
-      ["Billion Dollar Spy", "EPK Producer", ""],
-      ["The Entertainment System is Down", "Social Content Producer", ""],
-      ["The Wicker", "EPK Producer", ""],
-      ["The Testament of Ann Lee", "EPK Producer", ""],
-      ["Maigret", "EPK Producer", "Series"],
-      ["Death of a Unicorn", "Unit Publicist", "A24"],
-      ["Catcall", "Co-Producer", ""],
-      ["El Turco", "BTS Digital / Social Producer", "Disney+"],
-      ["The Brutalist", "EPK Producer", ""],
-      ["Halo S01–S02", "Publicist", "Paramount"],
-      ["The Last Kingdom: Seven Kings Must Die", "Social Content Producer", "Netflix"],
-      ["FBI International", "EPK Producer", "ViacomCBS"],
-      ["Vienna Blood", "EPK Producer", ""],
-      ["The Ex-Wife", "EPK Producer", ""],
-      ["Halfway Home", "Marketing & Publicity", ""],
-      ["Blokád", "Marketing & Publicity", ""],
-      ["Játszma", "Marketing & Publicity", ""],
-      ["The Grandson", "Marketing & Publicity", ""],
-      ["The Knights of the Zodiac", "EPK Producer", "Sony"],
-      ["Get Lost", "EPK Producer", ""],
-      ["Kilakoltatás", "Marketing & Publicity", ""],
-      ["Budapest Heist", "Executive Producer", ""],
-      ["A Kind of America 3", "Marketing & Publicity", ""],
-      ["The Whiskey Bandit", "Unit Publicist", ""],
-    ];
+      <div class="filmo reveal">
+        <h3 class="label muted rule-label" style="margin-bottom:28px">Full Filmography</h3>
+        <ul class="filmo-list">
+          <li class="filmo-row"><span class="t">The First Day of Summer</span><span class="r">Delegate Producer</span><span class="n label">Short</span></li>
+          <li class="filmo-row"><span class="t">The Spectacle</span><span class="r">Delegate Producer</span><span class="n label">Cannes 2025 · Official Selection</span></li>
+          <li class="filmo-row"><span class="t">Dennis</span><span class="r">Unit Publicist · EPK Producer</span><span class="n label">A24</span></li>
+          <li class="filmo-row"><span class="t">Billion Dollar Spy</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Entertainment System is Down</span><span class="r">Social Content Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Wicker</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Testament of Ann Lee</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Maigret</span><span class="r">EPK Producer</span><span class="n label">Series</span></li>
+          <li class="filmo-row"><span class="t">Death of a Unicorn</span><span class="r">Unit Publicist</span><span class="n label">A24</span></li>
+          <li class="filmo-row"><span class="t">Catcall</span><span class="r">Co-Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">El Turco</span><span class="r">BTS Digital / Social Producer</span><span class="n label">Disney+</span></li>
+          <li class="filmo-row"><span class="t">The Brutalist</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Halo S01–S02</span><span class="r">Publicist</span><span class="n label">Paramount</span></li>
+          <li class="filmo-row"><span class="t">The Last Kingdom: Seven Kings Must Die</span><span class="r">Social Content Producer</span><span class="n label">Netflix</span></li>
+          <li class="filmo-row"><span class="t">FBI International</span><span class="r">EPK Producer</span><span class="n label">ViacomCBS</span></li>
+          <li class="filmo-row"><span class="t">Vienna Blood</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Ex-Wife</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Halfway Home</span><span class="r">Marketing &amp; Publicity</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Blokád</span><span class="r">Marketing &amp; Publicity</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Játszma</span><span class="r">Marketing &amp; Publicity</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Grandson</span><span class="r">Marketing &amp; Publicity</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Knights of the Zodiac</span><span class="r">EPK Producer</span><span class="n label">Sony</span></li>
+          <li class="filmo-row"><span class="t">Get Lost</span><span class="r">EPK Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Kilakoltatás</span><span class="r">Marketing &amp; Publicity</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">Budapest Heist</span><span class="r">Executive Producer</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">A Kind of America 3</span><span class="r">Marketing &amp; Publicity</span><span class="n label"></span></li>
+          <li class="filmo-row"><span class="t">The Whiskey Bandit</span><span class="r">Unit Publicist</span><span class="n label"></span></li>
+        </ul>
+      </div>
 
-    const TEAM = [
-      { name: "Anna Bartók", role: "Producer & Publicist",
-        bio: "I produce stories on screen and behind the scenes — from creative campaigns to on-set content. I love turning ideas into something you can watch, click, or share." },
-      { name: "Background", role: "2005–2017",
-        bio: "13 years as Head of Marketing & Publicity at Forum Hungary, one of Hungary's largest sub-distributors — 300+ release campaigns for Disney (Marvel, Pixar), Fox, MGM and Lionsgate." },
-    ];
+      <div class="filmo-more reveal">
+        <a href="#contact" class="navlink">→ References &amp; full reel on request</a>
+      </div>
+    </section>
 
-    /* ============ scroll reveal hook ============ */
-    function useReveal() {
-      const ref = useRef(null);
-      useEffect(() => {
-        const els = ref.current.querySelectorAll(".reveal");
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-          });
-        }, { threshold: 0.15 });
-        els.forEach((el) => io.observe(el));
-        return () => io.disconnect();
-      }, []);
-      return ref;
-    }
-
-    /* ============ Navigation ============ */
-    function Nav() {
-      const [scrolled, setScrolled] = useState(false);
-      useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 80);
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-      }, []);
-      return (
-        <nav style={{
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "22px clamp(20px, 5vw, 64px)",
-          borderBottom: scrolled ? "1px solid var(--paper)" : "1px solid transparent",
-          transition: "border-color 0.4s ease",
-          backdropFilter: "blur(2px)",
-        }}>
-          <a href="#top" aria-label="anabanana" style={{ display: "flex", alignItems: "center" }}>
-            <img src="assets/anabanana-color.png" alt="anabanana" style={{ height: 22, width: "auto", display: "block" }} />
-          </a>
-          <div style={{ display: "flex", gap: "clamp(20px, 4vw, 44px)" }}>
-            {NAV.map((n) => (
-              <a key={n} href={"#" + n.toLowerCase()} className="navlink label" style={{ fontSize: 12 }}>{n}</a>
-            ))}
+    <section class="services" aria-labelledby="services-title">
+      <div class="services-grid">
+        <h2 class="h-section reveal" id="services-title">What<br />We Do</h2>
+        <div class="two-cols">
+          <div class="reveal">
+            <h3 class="label rule-label">Commercial Production</h3>
+            <p class="body-copy">Campaign producer services for TVC, digital, and branded content. From creative development through to delivery. EU, UK, and US client experience.</p>
           </div>
-        </nav>
-      );
-    }
-
-    /* ============ Hero ============ */
-    function Hero() {
-      const loop = [...HERO_STRIP, ...HERO_STRIP];
-      const [roleIdx, setRoleIdx] = useState(0);
-      useEffect(() => {
-        const id = setInterval(() => setRoleIdx((i) => (i + 1) % HERO_ROLES.length), 2600);
-        return () => clearInterval(id);
-      }, []);
-      return (
-        <header id="top" style={{
-          minHeight: "100vh", display: "flex", alignItems: "flex-end",
-          padding: "0 clamp(20px, 5vw, 64px) clamp(60px, 9vh, 110px)",
-          position: "relative",
-        }}>
-          {/* rotating vertical strip — right edge */}
-          <div style={{
-            position: "absolute", top: 0, right: "clamp(20px, 5vw, 64px)", bottom: 0,
-            width: 200, overflow: "hidden", display: "flex", alignItems: "center",
-            maskImage: "linear-gradient(transparent, #000 18%, #000 82%, transparent)",
-            WebkitMaskImage: "linear-gradient(transparent, #000 18%, #000 82%, transparent)",
-          }} className="hero-strip">
-            <div className="vmarquee-track" style={{ display: "flex", flexDirection: "column", gap: 22, textAlign: "right", width: "100%" }}>
-              {loop.map((c, i) => (
-                <span key={i} style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.1em",
-                  color: "rgba(242,240,235,0.4)", textTransform: "uppercase" }}>{c}</span>
-              ))}
-            </div>
+          <div class="reveal">
+            <h3 class="label rule-label">Fiction &amp; Festival</h3>
+            <p class="body-copy">Theatrical launch strategy, awards campaign management, press kit production, international sales support, and social content for festival campaigns. From development to release.</p>
           </div>
-
-          <div style={{ maxWidth: "62%", position: "relative", zIndex: 2 }} className="hero-copy">
-            <h1 className="serif load-reveal" style={{
-              margin: 0, fontWeight: 700, lineHeight: 0.94, letterSpacing: "-0.02em",
-              fontSize: "clamp(48px, 7.4vw, 100px)", animationDelay: "0.3s",
-            }}>
-              <span style={{ display: "block", overflow: "hidden" }}>
-                <span key={roleIdx} className="role-rotate" style={{ display: "inline-block" }}>{HERO_ROLES[roleIdx]}</span>
-              </span>
-              <span style={{ display: "block", color: "rgba(242,240,235,0.42)" }}>by ANABANANA</span>
-            </h1>
-            <p className="load-reveal" style={{
-              margin: "26px 0 0", fontFamily: "var(--mono)", fontSize: 14,
-              letterSpacing: "0.04em", color: "var(--paper)", animationDelay: "0.5s",
-            }}>
-              Based in Budapest
-            </p>
-            <a href="#work" className="btn-line load-reveal" style={{ marginTop: 44, animationDelay: "0.65s" }}>
-              View Selected Work <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </header>
-      );
-    }
-
-    /* ============ Clients marquee ============ */
-    function Clients() {
-      return (
-        <section style={{ padding: "clamp(60px, 10vh, 120px) clamp(20px, 5vw, 64px)", borderTop: "1px solid rgba(242,240,235,0.12)" }}>
-          <p className="label" style={{ color: "rgba(242,240,235,0.6)", margin: 0 }}>
-            Selected Clients &amp; Partners
-          </p>
-          <div className="clients-row reveal" style={{ marginTop: 28, display: "flex", flexWrap: "wrap",
-            alignItems: "baseline", gap: "clamp(18px, 3vw, 40px)" }}>
-            {CLIENTS.map((c, i) => (
-              <span key={i} className="serif" style={{ fontSize: "clamp(15px, 1.5vw, 20px)", fontWeight: 500,
-                letterSpacing: "-0.01em", color: "rgba(242,240,235,0.7)" }}>{c}</span>
-            ))}
-          </div>
-        </section>
-      );
-    }
-
-    /* ============ Selected Work ============ */
-    function Work() {
-      return (
-        <section id="work" style={{ padding: "clamp(40px, 8vh, 90px) clamp(20px, 5vw, 64px) clamp(70px, 11vh, 130px)" }}>
-          <div className="reveal" style={{ marginBottom: 64 }}>
-            <p className="label" style={{ color: "rgba(242,240,235,0.6)", margin: "0 0 14px" }}>Selected Work</p>
-            <h2 className="serif" style={{ margin: 0, fontWeight: 700, letterSpacing: "-0.02em",
-              fontSize: "clamp(32px, 4vw, 64px)", lineHeight: 1 }}>Projects</h2>
-          </div>
-
-          <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
-            {WORK.map((w, i) => (
-              <article key={i} className="work-card reveal" style={{ minHeight: w.h, transitionDelay: (i % 2) * 0.08 + "s" }}>
-                <div style={{ position: "relative", zIndex: 2, display: "flex", gap: 28 }}>
-                  <span className="label" style={{ color: "rgba(242,240,235,0.55)" }}>{w.partner}</span>
-                  <span className="label" style={{ color: "rgba(242,240,235,0.55)" }}>{w.role}</span>
-                </div>
-                <div style={{ position: "relative", zIndex: 2 }}>
-                  <h3 className="serif card-title" style={{ margin: 0, fontWeight: 600, letterSpacing: "-0.01em",
-                    fontSize: "clamp(30px, 3.4vw, 46px)", lineHeight: 1 }}>{w.title}</h3>
-                  <p style={{ margin: "20px 0 0", fontFamily: "var(--mono)", fontSize: 14, lineHeight: 1.6,
-                    color: "rgba(242,240,235,0.7)", maxWidth: 380 }}>{w.note}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="reveal" style={{ marginTop: 88 }}>
-            <p className="label" style={{ color: "rgba(242,240,235,0.6)", margin: "0 0 28px",
-              paddingBottom: 18, borderBottom: "1px solid rgba(242,240,235,0.2)" }}>Full Filmography</p>
-            <div className="filmo">
-              {FILMOGRAPHY.map((f, i) => (
-                <div key={i} className="filmo-row" style={{ display: "grid",
-                  gridTemplateColumns: "1.4fr 1fr 0.7fr", gap: 24, alignItems: "baseline",
-                  padding: "16px 0", borderBottom: "1px solid rgba(242,240,235,0.1)" }}>
-                  <span className="serif" style={{ fontSize: "clamp(18px, 1.9vw, 26px)", fontWeight: 500, letterSpacing: "-0.01em" }}>{f[0]}</span>
-                  <span style={{ fontFamily: "var(--mono)", fontSize: 13, color: "rgba(242,240,235,0.7)" }}>{f[1]}</span>
-                  <span className="label" style={{ color: "rgba(242,240,235,0.45)", textAlign: "right" }}>{f[2]}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="reveal" style={{ textAlign: "center", marginTop: 56 }}>
-            <a href="#contact" style={{ fontFamily: "var(--mono)", fontSize: 13, letterSpacing: "0.04em",
-              color: "rgba(242,240,235,0.7)", textDecoration: "none" }} className="navlink">→ References &amp; full reel on request</a>
-          </div>
-        </section>
-      );
-    }
-
-    /* ============ Services ============ */
-    function Services() {
-      const blocks = [
-        { label: "Commercial Production",
-          body: "Campaign producer services for TVC, digital, and branded content. From creative development through to delivery. EU, UK, and US client experience." },
-        { label: "Fiction & Festival",
-          body: "Theatrical launch strategy, awards campaign management, press kit production, international sales support, and social content for festival campaigns. From development to release." },
-      ];
-      return (
-        <section style={{ padding: "clamp(40px, 8vh, 90px) clamp(20px, 5vw, 64px)",
-          borderTop: "1px solid rgba(242,240,235,0.12)" }}>
-          <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "0.9fr 1.4fr", gap: "clamp(40px, 6vw, 96px)" }}>
-            <h2 className="serif reveal" style={{ margin: 0, fontWeight: 700, letterSpacing: "-0.02em",
-              fontSize: "clamp(40px, 5vw, 82px)", lineHeight: 0.96 }}>What<br />We Do</h2>
-            <div className="services-cols" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(32px, 4vw, 64px)" }}>
-              {blocks.map((b, i) => (
-                <div key={i} className="reveal" style={{ transitionDelay: i * 0.1 + "s" }}>
-                  <p className="label" style={{ margin: "0 0 18px", paddingBottom: 18,
-                    borderBottom: "1px solid rgba(242,240,235,0.2)" }}>{b.label}</p>
-                  <p style={{ margin: 0, fontFamily: "var(--mono)", fontSize: 15, lineHeight: 1.7,
-                    color: "rgba(242,240,235,0.78)" }}>{b.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      );
-    }
-
-    /* ============ About / Team ============ */
-    function About() {
-      return (
-        <section id="about" style={{ background: "var(--black-2)", padding: "clamp(60px, 11vh, 140px) clamp(20px, 5vw, 64px)" }}>
-          <div className="about-grid" style={{ display: "grid", gridTemplateColumns: "0.8fr 1.5fr", gap: "clamp(40px, 6vw, 96px)" }}>
-            <div className="reveal">
-              <p className="label" style={{ color: "rgba(242,240,235,0.6)", margin: "0 0 14px" }}>About</p>
-              <h2 className="serif" style={{ margin: 0, fontWeight: 700, letterSpacing: "-0.02em",
-                fontSize: "clamp(40px, 5vw, 82px)", lineHeight: 0.96 }}>Profile</h2>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(32px, 4vw, 64px)" }} className="team-cols">
-              {TEAM.map((m, i) => (
-                <div key={i} className="reveal" style={{ transitionDelay: i * 0.1 + "s" }}>
-                  <h3 className="serif" style={{ margin: 0, fontWeight: 600, fontSize: 28, letterSpacing: "-0.01em" }}>{m.name}</h3>
-                  <p className="label" style={{ margin: "10px 0 18px", color: "rgba(242,240,235,0.6)", fontSize: 12 }}>{m.role}</p>
-                  <p style={{ margin: 0, fontFamily: "var(--mono)", fontSize: 15, lineHeight: 1.7, color: "rgba(242,240,235,0.78)" }}>{m.bio}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      );
-    }
-
-    /* ============ Contact ============ */
-    function Contact() {
-      return (
-        <section id="contact" style={{ minHeight: "100vh", display: "flex", flexDirection: "column",
-          alignItems: "center", justifyContent: "center", textAlign: "center", padding: "clamp(60px, 10vh, 120px) clamp(20px, 5vw, 64px)" }}>
-          <h2 className="serif reveal" style={{ margin: 0, fontWeight: 700, letterSpacing: "-0.02em",
-            fontSize: "clamp(48px, 7vw, 104px)", lineHeight: 0.96 }}>Let's work<br />together.</h2>
-          <a href="mailto:ab@anabanana.hu" className="reveal navlink" style={{
-            marginTop: 40, fontFamily: "var(--mono)", fontSize: 16, letterSpacing: "0.04em",
-            color: "var(--paper)", textDecoration: "none" }}>ab@anabanana.hu</a>
-          <a href="tel:+36303507616" className="reveal navlink" style={{
-            marginTop: 12, fontFamily: "var(--mono)", fontSize: 16, letterSpacing: "0.04em",
-            color: "rgba(242,240,235,0.78)", textDecoration: "none" }}>+36 30 350 7616</a>
-          <div className="reveal" style={{ marginTop: 22, display: "flex", gap: 16, alignItems: "center" }}>
-            <a href="#" className="navlink label" style={{ fontSize: 12 }}>LinkedIn</a>
-            <span style={{ opacity: 0.4 }}>·</span>
-            <a href="#" className="navlink label" style={{ fontSize: 12 }}>IMDb Pro</a>
-          </div>
-          <p className="reveal" style={{ marginTop: 40, fontFamily: "var(--mono)", fontSize: 13,
-            color: "rgba(242,240,235,0.6)" }}>Budapest — Available for international projects</p>
-          <img src="assets/anabanana-color.png" alt="anabanana" className="reveal" style={{ marginTop: 56, height: 30, width: "auto", opacity: 0.95 }} />
-        </section>
-      );
-    }
-
-    /* ============ App ============ */
-    function App() {
-      const ref = useReveal();
-      return (
-        <div ref={ref}>
-          <Nav />
-          <Hero />
-          <Clients />
-          <Work />
-          <Services />
-          <About />
-          <Contact />
         </div>
-      );
-    }
+      </div>
+    </section>
 
-    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="label eyebrow">About</p>
+          <h2 class="h-section" id="about-title">Profile</h2>
+        </div>
+        <div class="two-cols">
+          <div class="reveal">
+            <h3>Anna Bartók</h3>
+            <p class="label muted role-label">Producer &amp; Publicist</p>
+            <p class="body-copy">I produce stories on screen and behind the scenes — from creative campaigns to on-set content. I love turning ideas into something you can watch, click, or share.</p>
+          </div>
+          <div class="reveal">
+            <h3>Background</h3>
+            <p class="label muted role-label">2005–2017</p>
+            <p class="body-copy">13 years as Head of Marketing &amp; Publicity at Forum Hungary, one of Hungary's largest sub-distributors — 300+ release campaigns for Disney (Marvel, Pixar), Fox, MGM and Lionsgate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 class="reveal" id="contact-title">Let's work<br />together.</h2>
+      <address class="lines reveal">
+        <a href="mailto:ab@anabanana.hu" class="navlink">ab@anabanana.hu</a>
+        <a href="tel:+36303507616" class="navlink phone">+36 30 350 7616</a>
+      </address>
+      <!-- Add real profile URLs, then uncomment:
+      <div class="reveal" style="margin-top:22px;display:flex;gap:16px;align-items:center">
+        <a href="LINKEDIN_URL" class="navlink label" style="font-size:12px" target="_blank" rel="noopener">LinkedIn</a>
+        <span aria-hidden="true" style="opacity:.4">·</span>
+        <a href="IMDB_URL" class="navlink label" style="font-size:12px" target="_blank" rel="noopener">IMDb Pro</a>
+      </div>
+      -->
+      <p class="avail reveal">Budapest — Available for international projects</p>
+      <img src="assets/anabanana-color.png" alt="" class="logo reveal" width="582" height="98" loading="lazy" />
+    </section>
+  </main>
+
+  <footer class="footer label">
+    <span>© <span id="year">2026</span> ANABANANA · Anna Bartók</span>
+    <a href="#top" class="navlink">Back to top ↑</a>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // nav border + background after scrolling
+      var nav = document.getElementById("nav");
+      var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 80); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // hero role rotation
+      var roles = ["Fiction", "Unit Publicity", "Commercial"];
+      var roleEl = document.getElementById("role");
+      if (!reduce && roleEl) {
+        var i = 0;
+        setInterval(function () {
+          i = (i + 1) % roles.length;
+          roleEl.textContent = roles[i];
+          roleEl.classList.remove("rotate");
+          void roleEl.offsetWidth; // restart animation
+          roleEl.classList.add("rotate");
+        }, 2600);
+      }
+
+      // scroll reveal
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window) || reduce) {
+        els.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
   </script>
-
-  <style>
-    @media (max-width: 768px) {
-      .hero-strip { display: none !important; }
-      .hero-copy { max-width: 100% !important; }
-      .work-grid, .services-grid, .services-cols, .about-grid, .team-cols { grid-template-columns: 1fr !important; }
-      .work-card { min-height: 320px !important; }
-      .filmo-row { grid-template-columns: 1fr !important; gap: 4px !important; }
-      .filmo-row span:last-child { text-align: left !important; }
-    }
-  </style>
 </body>
 </html>
